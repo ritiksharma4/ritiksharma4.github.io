@@ -139,6 +139,20 @@ a { text-decoration: none; color: inherit; }
 }
 .hero__cta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
+/* ===== Inner pages (e.g. portfolio) ===== */
+.hero--page { padding: 96px 28px 56px; }
+.back-link {
+    display: inline-block;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 30px;
+    transition: color 0.2s, transform 0.2s;
+}
+.back-link:hover { color: var(--accent); transform: translateX(-3px); }
+.nav__links .nav__active { color: var(--text); }
+.nav__links .nav__active::after { width: 100%; }
+
 /* ===== Buttons ===== */
 .btn {
     display: inline-flex;
