@@ -3,19 +3,19 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Ritik Sharma — Consultant at PwC Canada based in Toronto. Statistics, data science, and analytics." />
+    <meta name="description" content="Ritik Sharma — product-minded consultant at PwC Canada. Technology, data, AI, and human-centered design." />
     <link rel="shortcut icon" type="image/x-icon" href="rs.png" />
     <title>Ritik Sharma</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link href="style.css" rel="stylesheet" />
 </head>
 <body>
     <!-- ===== Navbar ===== -->
-    <header class="nav">
-        <div class="nav__inner">
-            <a href="#top" class="nav__brand">Ritik&nbsp;Sharma</a>
+    <header class="nav" id="nav">
+        <div class="nav__inner wrap">
+            <a href="#top" class="nav__brand">Ritik Sharma</a>
             <nav class="nav__links">
                 <a href="#about">About</a>
                 <a href="#projects">Projects</a>
@@ -23,103 +23,139 @@
             </nav>
             <div class="nav__social">
                 <a href="https://github.com/ritiksharma4" target="_blank" rel="noopener" aria-label="GitHub" class="icon-btn">
-                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.79 23.4c.6.1.82-.26.82-.58v-2c-3.34.72-4.04-1.6-4.04-1.6-.55-1.38-1.34-1.75-1.34-1.75-1.1-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.38 1.24-3.22-.13-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.25 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.62-2.81 5.64-5.49 5.94.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .5Z"/></svg>
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.79 23.4c.6.1.82-.26.82-.58v-2c-3.34.72-4.04-1.6-4.04-1.6-.55-1.38-1.34-1.75-1.34-1.75-1.1-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.38 1.24-3.22-.13-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.25 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.62-2.81 5.64-5.49 5.94.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .5Z"/></svg>
                 </a>
                 <a href="https://www.linkedin.com/in/ritiksharma4/" target="_blank" rel="noopener" aria-label="LinkedIn" class="icon-btn">
-                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/></svg>
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/></svg>
                 </a>
                 <a href="mailto:ritiksharma1299@gmail.com" aria-label="Email" class="icon-btn">
-                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M2 4h20a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm10 7.19 8-5.19H4l8 5.19ZM3 7.3V18h18V7.3l-9 5.84L3 7.3Z"/></svg>
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M2 4h20a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm10 7.19 8-5.19H4l8 5.19ZM3 7.3V18h18V7.3l-9 5.84L3 7.3Z"/></svg>
                 </a>
             </div>
         </div>
     </header>
 
-    <!-- ===== Hero ===== -->
     <main id="top">
-        <section class="hero">
-            <div class="hero__glow"></div>
-            <div class="hero__inner">
-                <p class="hero__eyebrow">Toronto, Canada</p>
-                <h1 class="hero__title">Ritik Sharma</h1>
-                <p class="hero__subtitle">Consultant <span class="accent">@ PwC Canada</span> — turning data into clear, actionable insight.</p>
-                <div class="hero__cta">
-                    <a href="#contact" class="btn btn--primary">Get in touch</a>
-                    <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn--ghost">Résumé</a>
-                </div>
+        <!-- ===== Hero ===== -->
+        <section class="hero wrap">
+            <p class="hero__loc reveal"><span class="dot"></span> Toronto, Canada</p>
+            <h1 class="hero__title reveal">Ritik Sharma</h1>
+            <p class="hero__subtitle reveal">Product-minded consultant at PwC Canada — building at the intersection of technology, data, AI, and human-centered design.</p>
+            <div class="hero__cta reveal">
+                <a href="#contact" class="btn btn--primary">Get in touch</a>
             </div>
         </section>
 
         <!-- ===== About ===== -->
-        <section id="about" class="section">
-            <div class="section__inner">
-                <h2 class="section__title">About</h2>
-                <div class="about">
-                    <p>
-                        I'm a consultant at <strong>PwC Canada</strong>, based in Toronto, with a background in
-                        statistics and data science. I enjoy the space where analytics meets real business
-                        decisions — untangling messy data, building models, and communicating results in a way
-                        people can actually use.
-                    </p>
-                    <p>
-                        My interests span machine learning, data visualization, and business analysis. Outside of
-                        client work, I like taking small ideas from a raw dataset all the way to a finished,
-                        shareable project.
-                    </p>
-                    <ul class="chips">
-                        <li>Data Science</li>
-                        <li>Machine Learning</li>
-                        <li>Analytics &amp; BI</li>
-                        <li>Data Visualization</li>
-                        <li>Consulting</li>
-                    </ul>
-                </div>
+        <section id="about" class="section wrap">
+            <p class="eyebrow reveal">About</p>
+            <div class="about__prose">
+                <p class="reveal">
+                    I'm a product-minded consultant who enjoys solving complex business problems with
+                    technology, data, and thoughtful design. At PwC, I work with organizations to modernize
+                    customer experiences, shape digital strategy, and deliver large-scale transformation
+                    initiatives. Whether it's defining product roadmaps, translating business needs into
+                    technical solutions, or leading cross-functional teams, I enjoy bringing structure to
+                    ambiguity and turning ideas into products that create real value.
+                </p>
+                <p class="reveal">
+                    My perspective is shaped by a global upbringing across seven countries on four continents,
+                    which taught me to adapt quickly, embrace different viewpoints, and communicate across
+                    cultures. Combined with a background in Applied Statistics and Computer Science — and now a
+                    Master's in Computer Science at Georgia Tech — I've developed a passion for building products
+                    at the intersection of technology, analytics, AI, and human-centered design. I'm energized by
+                    fast-moving environments where learning never stops and every challenge is an opportunity to
+                    build something better.
+                </p>
             </div>
+            <ul class="chips reveal">
+                <li>Product Strategy</li>
+                <li>Product Roadmapping</li>
+                <li>Digital Transformation</li>
+                <li>Business Analysis</li>
+                <li>Data &amp; Analytics</li>
+                <li>AI / Machine Learning</li>
+                <li>Stakeholder Management</li>
+                <li>Cross-Functional Leadership</li>
+                <li>Agile Delivery</li>
+                <li>Human-Centered Design</li>
+            </ul>
         </section>
 
         <!-- ===== Projects (low emphasis) ===== -->
-        <section id="projects" class="section section--muted">
-            <div class="section__inner">
-                <h2 class="section__title">Projects</h2>
-                <p class="section__lead">A handful of data &amp; ML projects, mostly from coursework and personal exploration.</p>
-                <div class="proj-grid">
-                    <a href="portfolio/index.html" class="proj-card">
+        <section id="projects" class="section wrap">
+            <p class="eyebrow reveal">Projects</p>
+            <p class="section__lead reveal">A few data &amp; ML projects, mostly from coursework and personal exploration.</p>
+            <div class="proj-list">
+                <a href="portfolio/index.html" class="proj-row reveal">
+                    <div class="proj-row__main">
                         <h3>House Price Prediction</h3>
                         <p>Predicting property prices with Linear/Lasso Regression, Random Forest, and XGBoost.</p>
-                    </a>
-                    <a href="portfolio/index.html" class="proj-card">
+                    </div>
+                    <span class="proj-row__tag">Machine Learning</span>
+                    <span class="proj-row__arrow">↗</span>
+                </a>
+                <a href="portfolio/index.html" class="proj-row reveal">
+                    <div class="proj-row__main">
                         <h3>Glaucoma Detection</h3>
                         <p>Classifying eye disease from fundus photographs using diagnostic image data.</p>
-                    </a>
-                    <a href="portfolio/index.html" class="proj-card">
+                    </div>
+                    <span class="proj-row__tag">Computer Vision</span>
+                    <span class="proj-row__arrow">↗</span>
+                </a>
+                <a href="portfolio/index.html" class="proj-row reveal">
+                    <div class="proj-row__main">
                         <h3>Toronto Airbnb</h3>
-                        <p>Exploratory &amp; spatial analysis of Toronto listings, with an interactive Leaflet webmap.</p>
-                    </a>
-                </div>
-                <a href="portfolio/index.html" class="link-more">View full portfolio →</a>
+                        <p>Exploratory &amp; spatial analysis of Toronto listings with an interactive Leaflet webmap.</p>
+                    </div>
+                    <span class="proj-row__tag">Geospatial</span>
+                    <span class="proj-row__arrow">↗</span>
+                </a>
             </div>
+            <a href="portfolio/index.html" class="link-more reveal">View full portfolio →</a>
         </section>
 
         <!-- ===== Contact ===== -->
-        <section id="contact" class="section">
-            <div class="section__inner section__inner--center">
-                <h2 class="section__title">Get in touch</h2>
-                <p class="section__lead">Have a question or just want to say hi? I'd be happy to connect.</p>
-                <div class="contact-actions">
-                    <a href="mailto:ritiksharma1299@gmail.com" class="btn btn--primary">Email me</a>
-                    <a href="https://www.linkedin.com/in/ritiksharma4/" target="_blank" rel="noopener" class="btn btn--ghost">LinkedIn</a>
-                    <a href="https://github.com/ritiksharma4" target="_blank" rel="noopener" class="btn btn--ghost">GitHub</a>
-                </div>
+        <section id="contact" class="section wrap">
+            <p class="eyebrow reveal">Contact</p>
+            <h2 class="contact__title reveal">Let's build something.</h2>
+            <p class="section__lead reveal">Have a question, an idea, or just want to say hi? I'd love to connect.</p>
+            <div class="hero__cta reveal">
+                <a href="mailto:ritiksharma1299@gmail.com" class="btn btn--primary">Email me</a>
+                <a href="https://www.linkedin.com/in/ritiksharma4/" target="_blank" rel="noopener" class="btn btn--link">LinkedIn ↗</a>
+                <a href="https://github.com/ritiksharma4" target="_blank" rel="noopener" class="btn btn--link">GitHub ↗</a>
             </div>
         </section>
     </main>
 
-    <footer class="footer">
+    <footer class="footer wrap">
         <p>© <span id="year"></span> Ritik Sharma</p>
+        <p>Toronto, Canada</p>
     </footer>
 
     <script>
         document.getElementById("year").textContent = new Date().getFullYear();
+
+        const nav = document.getElementById("nav");
+        const onScroll = () => nav.classList.toggle("nav--scrolled", window.scrollY > 16);
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+
+        const reveals = document.querySelectorAll(".reveal");
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduce || !("IntersectionObserver" in window)) {
+            reveals.forEach((el) => el.classList.add("is-visible"));
+        } else {
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            reveals.forEach((el) => io.observe(el));
+        }
     </script>
 </body>
 </html>
