@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ritik and Aditi//Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ritik-aditi-engagement-20270227
+DTSTAMP:20261209T000000Z
+DTSTART:20270227T140000Z
+DTEND:20270227T180000Z
+SUMMARY:Ritik & Aditi · Engagement
+DESCRIPTION:The engagement of Ritik Sharma & Aditi Dagar. https://ritiksharma.ca/wedding/
+LOCATION:Radisson Blu Hotel Dwarka\, Plot No. 4\, Sector 13\, Dwarka\, New Delhi 110075
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Ritik & Aditi's engagement is tomorrow
+END:VALARM
+END:VEVENT
+END:VCALENDAR

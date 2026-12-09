@@ -9,8 +9,8 @@ DTSTAMP:20261209T000000Z
 DTSTART:20270303T090000Z
 DTEND:20270303T130000Z
 SUMMARY:Ritik & Aditi · Wedding Ceremony
-DESCRIPTION:The wedding of Ritik Sharma & Aditi Dagar. Venue details to follow.
-LOCATION:Venue details to follow
+DESCRIPTION:The wedding of Ritik Sharma & Aditi Dagar. https://ritiksharma.ca/wedding/
+LOCATION:The Westin Gurgaon\, Number 1\, MG Road\, Sector 29\, Gurugram\, Haryana 122002
 BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY
