@@ -14,7 +14,8 @@
   }
   var store = {
     get: function (k) { try { return localStorage.getItem(k); } catch (_) { return null; } },
-    set: function (k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (_) {} },
+    del: function (k) { try { localStorage.removeItem(k); } catch (_) {} }
   };
 
   /* ================= content from config ================= */
@@ -1121,11 +1122,17 @@
         throw new Error("retry");
       }, function () { clearTimeout(timer); throw new Error("retry"); })
       .catch(function (er) {
-        if (er.final || attempt >= 6) throw er.final ? er : new Error("");
+        if (er.final || attempt >= 9) throw er.final ? er : new Error("");
         if (attempt >= 1) st.textContent = "Lots of guests are replying right now — still sending…";
-        var wait = Math.min(12000, 1200 * Math.pow(1.8, attempt)) * (0.6 + Math.random() * 0.8);
+        var wait = Math.min(15000, 1200 * Math.pow(1.8, attempt)) * (0.6 + Math.random() * 0.8);
         return new Promise(function (res) { setTimeout(res, wait); }).then(function () { return post(p, attempt + 1); });
       });
+  }
+
+  var PENDING = "rsvp-pending:" + location.search;
+  function markSaved(p) {
+    store.del(PENDING);
+    store.set("rsvp:" + location.search, JSON.stringify({ name: p.name, events: active.map(function (e) { return [e.id, p[e.id].rsvp, p[e.id].count]; }) }));
   }
 
   function send() {
@@ -1137,13 +1144,16 @@
       .then(function () {
         nextBtn.disabled = false; backBtn.disabled = false;
         st.textContent = "";
-        store.set("rsvp:" + location.search, JSON.stringify({ name: p.name, events: active.map(function (e) { return [e.id, p[e.id].rsvp, p[e.id].count]; }) }));
+        markSaved(p);
         showThanks(p, false);
       })
       .catch(function (er) {
         nextBtn.disabled = false; backBtn.disabled = false;
         st.className = "status err";
-        st.textContent = (er && er.message) || "That didn't go through. Please check your connection and try again.";
+        if (er && er.final) { st.textContent = er.message || "Something looks off. Please check your details."; return; }
+        // Keep the reply on this phone and send it automatically the next time the invite is opened.
+        store.set(PENDING, JSON.stringify(p));
+        st.textContent = "We couldn't reach our guest list just now. Your reply is saved on this phone and will be sent automatically next time you open this invite — or tap Send RSVP to try again.";
       });
   }
 
@@ -1192,6 +1202,14 @@
 
   render(ekey ? ["engagement", "wedding"] : ["wedding"]);
 
+  if (api) {
+    // nudge the sheet writer so any reply still queued on the server is written promptly
+    fetch(api + "?drain=1", { credentials: "omit", referrerPolicy: "no-referrer" }).catch(function () {});
+    try {
+      var pend = JSON.parse(store.get(PENDING) || "null");
+      if (pend && pend.rid) post(pend, 0).then(function () { markSaved(pend); if (!form.hidden) showThanks(pend, false); }, function () {});
+    } catch (_) {}
+  }
   if (!api) {
     $("previewNote").hidden = false;
   } else if (code) {
