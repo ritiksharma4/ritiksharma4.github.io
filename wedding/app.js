@@ -42,9 +42,9 @@
     engagement: '<svg class="ev-icon" viewBox="0 0 76 70" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2d58f"/><stop offset=".5" stop-color="#c08a2c"/><stop offset="1" stop-color="#8a5a1c"/></linearGradient></defs><circle cx="38" cy="30" r="30" fill="#f3c66a" opacity=".18"/><circle cx="29" cy="44" r="15" fill="none" stroke="url(#rg)" stroke-width="4"/><circle cx="47" cy="44" r="15" fill="none" stroke="url(#rg)" stroke-width="4"/><path class="gem" d="M29 22 L33 16 H41 L45 22 L37 31Z" fill="#fbf3e2" stroke="#c08a2c" stroke-width="1.2"/><path d="M29 22 H45 M33 16 L37 31 L41 16" fill="none" stroke="#e6c57f" stroke-width=".9"/></svg>'
   };
 
-  $("n1").textContent = W.couple.one.first;
-  $("n2").textContent = W.couple.two.first;
-  [["p1", W.couple.one.parents], ["p2", W.couple.two.parents]].forEach(function (pp) {
+  $("n1").textContent = W.couple.two.first;
+  $("n2").textContent = W.couple.one.first;
+  [["p1", W.couple.two.parents], ["p2", W.couple.one.parents]].forEach(function (pp) {
     var box = $(pp[0]);
     pp[1].forEach(function (nm, i) { h("span", null, (i ? "& " : "") + nm, box); });
   });
@@ -55,10 +55,10 @@
   function gcal(e) {
     var z = function (d) { return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); };
     return "https://calendar.google.com/calendar/render?action=TEMPLATE"
-      + "&text=" + encodeURIComponent(W.couple.one.first + " & " + W.couple.two.first + " · " + e.title)
+      + "&text=" + encodeURIComponent(W.couple.two.first + " & " + W.couple.one.first + " · " + e.title)
       + "&dates=" + z(e.startD) + "/" + z(e.endD)
       + "&ctz=" + encodeURIComponent(TZ)
-      + "&details=" + encodeURIComponent("Celebrating " + W.couple.one.full + " & " + W.couple.two.full + ". Details: " + location.origin + location.pathname)
+      + "&details=" + encodeURIComponent("Celebrating " + W.couple.two.full + " & " + W.couple.one.full + ". Details: " + location.origin + location.pathname)
       + "&location=" + encodeURIComponent(e.venue + ", " + e.address);
   }
   function localNote(e) {
@@ -86,7 +86,7 @@
     $("deva").textContent = two ? "॥ शुभ सगाई एवं शुभ विवाह ॥" : "॥ शुभ विवाह ॥";
     $("heroSub").textContent = two ? "are getting engaged & married" : "are getting married";
     $("famWord").textContent = two ? "two celebrations" : "one celebration";
-    document.title = W.couple.one.first + " & " + W.couple.two.first + (two ? " · Engagement & Wedding" : " · Wedding · 03.03.2027");
+    document.title = W.couple.two.first + " & " + W.couple.one.first + "'s Wedding";
     $("pinvite").textContent = "request the pleasure of your company at the " + (two ? "engagement and wedding" : "wedding") + " of their children";
 
     // dates scene
@@ -141,7 +141,7 @@
       }
       var row = h("div", "btn-row", null, c);
       var a1 = h("a", "btn", "Google Calendar", row); a1.href = gcal(e); a1.target = "_blank"; a1.rel = "noopener noreferrer";
-      var a2 = h("a", "btn", "Apple / Outlook", row); a2.href = e.ics; a2.setAttribute("download", "Ritik-Aditi-" + e.title.split(" ")[0] + ".ics");
+      var a2 = h("a", "btn", "Apple / Outlook", row); a2.href = e.ics; a2.setAttribute("download", "Aditi-Ritik-" + e.title.split(" ")[0] + ".ics");
       var row2 = h("div", "btn-row", null, c);
       var a3 = ext(h("a", "btn solid", "Google Maps", row2), mapsUrl(e));
       a3.insertAdjacentHTML("afterbegin", PIN);
@@ -735,6 +735,7 @@
       s.day.style.transform = s.time.style.transform = "translateY(" + ((1 - late) * 24 + lift * .4).toFixed(1) + "px)";
       var later = ease(clamp((inP - .6) / .4)) * (1 - outP);
       s.venue.style.opacity = later.toFixed(3);
+      s.venue.style.pointerEvents = later > .5 ? "auto" : "none";
       s.venue.style.transform = "translateY(" + ((1 - later) * 20 + lift * .3).toFixed(1) + "px) scale(" + (.92 + .08 * later).toFixed(3) + ")";
       if (dotEls[i]) dotEls[i].style.transform = "scaleX(" + clamp(seg).toFixed(3) + ")";
     }

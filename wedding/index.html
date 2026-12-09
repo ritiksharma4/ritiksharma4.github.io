@@ -5,9 +5,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ritik &amp; Aditi · 03.03.2027</title>
-<meta name="description" content="You're invited to the wedding of Ritik Sharma and Aditi Dagar. Wednesday, 3 March 2027 at The Westin Gurgaon. Please RSVP.">
-<meta property="og:title" content="Ritik & Aditi are getting married">
+<title>Aditi &amp; Ritik's Wedding</title>
+<meta name="description" content="You're invited to the wedding of Aditi Dagar and Ritik Sharma. Wednesday, 3 March 2027 at The Westin Gurgaon. Please RSVP.">
+<meta property="og:title" content="Aditi & Ritik's Wedding">
 <meta property="og:description" content="Wednesday, 3 March 2027 · The Westin Gurgaon · Tap to RSVP and add it to your calendar">
 <meta property="og:image" content="https://ritiksharma.ca/wedding/poster.jpg">
 <meta property="og:image:width" content="1200">
@@ -244,7 +244,7 @@
   .dates-inner { position: relative; width: 100%; max-width: 680px; padding: 0 16px; }
   .dates-inner .numeral { margin-bottom: 12px; }
   .slides { position: relative; height: clamp(330px, 56svh, 450px); }
-  .slide { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; }
+  .slide { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; pointer-events: none; }
   .slide > * { will-change: transform, opacity; }
   .slide .sl-name { font-family: "Pinyon Script", cursive; font-size: clamp(50px, 14vw, 78px); line-height: 1.1; color: var(--clay-dk); margin: 0; }
   .bigdate { display: flex; align-items: center; justify-content: center; gap: clamp(12px, 4vw, 30px); margin: 4px 0 6px; }
@@ -419,7 +419,8 @@
     .dates { height: auto; }
     .dates-stage { position: relative; height: auto; padding: 110px 0; }
     .slides { height: auto; }
-    .slide { position: relative; margin-bottom: 56px; }
+    .slide { position: relative; margin-bottom: 56px; pointer-events: auto; }
+    .slide .sl-venue { pointer-events: auto !important; opacity: 1 !important; }
   }
 </style>
 </head>
@@ -443,7 +444,7 @@
     <div class="reveal-text">
       <div class="inner" id="names">
         <p class="deva" id="deva">॥ शुभ विवाह ॥</p>
-        <h1 class="script"><span id="n1">Ritik</span><span class="amp">&amp;</span><span id="n2">Aditi</span></h1>
+        <h1 class="script"><span id="n1">Aditi</span><span class="amp">&amp;</span><span id="n2">Ritik</span></h1>
         <p class="sub caps" id="heroSub">are getting married</p>
         <div class="when" id="datecard"></div>
         <span class="scrollmore caps">Scroll for details &amp; RSVP</span>
@@ -486,9 +487,9 @@
       <p class="lede" id="lede">With the blessings of our elders and the love of our families, we joyfully invite you to share in the beginning of our forever.</p>
       <div class="parents" id="parents">
         <p class="eyebrow caps" data-sc="up">Together with their families</p>
-        <div class="pfam" data-sc="left"><small class="caps">Parents of the groom</small><span id="p1"></span></div>
+        <div class="pfam" data-sc="left"><small class="caps">Parents of the bride</small><span id="p1"></span></div>
         <span class="pand" data-sc="zoom">&amp;</span>
-        <div class="pfam" data-sc="right"><small class="caps">Parents of the bride</small><span id="p2"></span></div>
+        <div class="pfam" data-sc="right"><small class="caps">Parents of the groom</small><span id="p2"></span></div>
         <p class="pinvite" data-sc="up" id="pinvite">request the pleasure of your company at the celebrations of their children</p>
       </div>
       <svg class="flourish rv" viewBox="0 0 260 36" aria-hidden="true"><path d="M0 18 C44 18 66 6 98 12 C114 15 122 18 130 18 C138 18 146 15 162 12 C194 6 216 18 260 18"/><path class="leafy" d="M66 10 C70 2 78 0 82 4 C78 8 72 10 66 10Z M194 10 C190 2 182 0 178 4 C182 8 188 10 194 10Z"/><circle cx="130" cy="18" r="4.5"/></svg>
@@ -506,9 +507,9 @@
         <svg class="mandap" id="mandap" viewBox="0 0 400 390" aria-hidden="true"></svg>
       </div>
       <div class="names-row">
-        <div data-sc="left"><span class="script">Ritik</span><span class="caps">Sharma</span></div>
+        <div data-sc="left"><span class="script">Aditi</span><span class="caps">Dagar</span></div>
         <span class="and" data-sc="zoom">&amp;</span>
-        <div data-sc="right"><span class="script">Aditi</span><span class="caps">Dagar</span></div>
+        <div data-sc="right"><span class="script">Ritik</span><span class="caps">Sharma</span></div>
       </div>
     </div>
   </section>
@@ -610,7 +611,7 @@
 
 <footer>
   <svg class="band" viewBox="0 0 1200 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1200" height="30" fill="url(#bp)"/></svg>
-  <span class="sig rv">Ritik &amp; Aditi</span>
+  <span class="sig rv">Aditi &amp; Ritik</span>
   <span class="rv" style="--d:.15s;display:block;font-style:italic">with love and gratitude</span>
 </footer>
 
