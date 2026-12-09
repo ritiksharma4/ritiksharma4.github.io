@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ritik &amp; Aditi · 03.03.2027</title>
+<meta name="description" content="You're invited to the wedding of Ritik Sharma and Aditi Dagar. Wednesday, 3 March 2027. Please RSVP.">
+<meta property="og:title" content="Ritik & Aditi are getting married">
+<meta property="og:description" content="Wednesday, 3 March 2027 · Tap to RSVP and add it to your calendar">
+<meta property="og:image" content="https://ritiksharma.ca/wedding/poster.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ritiksharma.ca/wedding/">
+<meta name="theme-color" content="#4a0c16">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+  :root {
+    --maroon: #4a0c16;
+    --maroon-2: #6e1524;
+    --wine: #2a060c;
+    --gold: #c9a15a;
+    --gold-hi: #f1dca4;
+    --gold-lo: #9b7432;
+    --ivory: #fbf6ec;
+    --paper: #f5ecdc;
+    --ink: #3a1a1f;
+    --muted: #7d5f5f;
+    --marigold: #e8902b;
+    --line: rgba(155, 116, 50, .35);
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 19px;
+    line-height: 1.5;
+    font-variant-numeric: lining-nums;
+  }
+  .gold-text {
+    background: linear-gradient(100deg, var(--gold-lo) 0%, var(--gold-hi) 35%, var(--gold) 55%, var(--gold-hi) 75%, var(--gold-lo) 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    animation: sheen 6s linear infinite;
+  }
+  @keyframes sheen { to { background-position: -200% 0; } }
+
+  /* hero */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: radial-gradient(120% 80% at 50% 35%, var(--maroon-2) 0%, var(--maroon) 45%, var(--wine) 100%);
+    color: var(--ivory);
+    text-align: center;
+    padding: 72px 16px 96px;
+  }
+  .hero .pattern { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .07; pointer-events: none; }
+  .hero .arch { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .hero-inner { position: relative; max-width: 420px; z-index: 2; }
+  .shubh { font-family: "Tiro Devanagari Hindi", serif; font-size: 22px; letter-spacing: .06em; margin: 0 0 18px; }
+  .names { font-family: "Pinyon Script", cursive; font-weight: 400; line-height: 1; margin: 0; font-size: clamp(58px, 17vw, 86px); }
+  .names .amp { display: block; font-size: .55em; margin: 6px 0; }
+  .getting { font-family: "Cinzel", serif; font-size: 13px; letter-spacing: .32em; text-transform: uppercase; margin: 26px 0 8px; color: var(--gold-hi); }
+  .hero-date { font-family: "Cinzel", serif; font-size: 18px; letter-spacing: .18em; margin: 0; }
+  .countdown { display: flex; justify-content: center; gap: 22px; margin-top: 30px; font-family: "Cinzel", serif; }
+  .countdown div { display: grid; }
+  .countdown b { font-weight: 400; font-size: 26px; color: var(--gold-hi); }
+  .countdown span { font-size: 10px; letter-spacing: .28em; text-transform: uppercase; opacity: .75; }
+  .scroll-cue { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 2; font-family: "Cinzel", serif; font-size: 11px; letter-spacing: .3em; color: var(--gold-hi); text-decoration: none; text-transform: uppercase; display: grid; justify-items: center; gap: 6px; }
+  .scroll-cue::after { content: ""; width: 1px; height: 28px; background: linear-gradient(var(--gold-hi), transparent); animation: drip 1.8s ease-in-out infinite; }
+  @keyframes drip { 0%,100% { transform: scaleY(.4); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } }
+
+  main { max-width: 560px; margin: 0 auto; padding: 8px 16px 64px; }
+  .card {
+    position: relative;
+    background: var(--ivory);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 36px 24px 32px;
+    margin: -48px 0 28px;
+    box-shadow: 0 20px 50px -30px rgba(74, 12, 22, .45);
+    z-index: 3;
+  }
+  .card + .card { margin-top: 0; }
+  .card::before { content: ""; position: absolute; inset: 7px; border: 1px solid var(--line); border-radius: 2px; pointer-events: none; }
+  .eyebrow { font-family: "Cinzel", serif; font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-lo); text-align: center; margin: 0 0 6px; }
+  h2 { font-family: "Cinzel", serif; font-weight: 400; font-size: 26px; letter-spacing: .08em; text-align: center; margin: 0 0 6px; color: var(--maroon); }
+  .divider { display: block; margin: 14px auto 22px; width: 160px; height: 14px; }
+  .detail { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; padding: 12px 0; border-top: 1px solid rgba(155,116,50,.18); }
+  .detail:first-of-type { border-top: 0; }
+  .detail svg { width: 22px; height: 22px; margin-top: 3px; stroke: var(--gold-lo); fill: none; stroke-width: 1.4; }
+  .detail strong { display: block; font-weight: 600; font-size: 20px; color: var(--maroon); }
+  .detail span { color: var(--muted); font-size: 17px; }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+  .btn-row.single { grid-template-columns: 1fr; }
+  .btn {
+    appearance: none; border: 1px solid var(--gold); background: transparent; color: var(--maroon);
+    font-family: "Cinzel", serif; font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
+    padding: 13px 10px; border-radius: 2px; cursor: pointer; text-decoration: none; text-align: center;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px;
+    transition: background .2s, color .2s;
+  }
+  .btn:hover { background: rgba(201,161,90,.12); }
+  .btn.solid { background: var(--maroon); color: var(--gold-hi); border-color: var(--maroon); }
+  .btn.solid:hover { background: var(--maroon-2); }
+  .btn[disabled] { opacity: .5; cursor: default; }
+
+  /* form */
+  .greet { text-align: center; font-style: italic; font-size: 21px; color: var(--maroon); margin: 0 0 20px; }
+  .greet[hidden] { display: none; }
+  label.f { display: block; font-family: "Cinzel", serif; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-lo); margin: 18px 0 6px; }
+  input[type=text], input[type=tel], select, textarea {
+    width: 100%; font: inherit; font-size: 18px; color: var(--ink);
+    background: #fffdf8; border: 1px solid rgba(155,116,50,.4); border-radius: 2px; padding: 11px 12px;
+  }
+  textarea { min-height: 84px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid rgba(201,161,90,.55); outline-offset: 1px; }
+  .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .choice input { position: absolute; opacity: 0; pointer-events: none; }
+  .choice label {
+    border: 1px solid rgba(155,116,50,.45); border-radius: 2px; padding: 14px 8px; text-align: center; cursor: pointer;
+    font-size: 18px; line-height: 1.25; background: #fffdf8; transition: all .2s;
+  }
+  .choice label small { display: block; font-size: 14px; color: var(--muted); font-style: italic; }
+  .choice input:checked + label { background: var(--maroon); color: var(--gold-hi); border-color: var(--maroon); }
+  .choice input:checked + label small { color: rgba(241,220,164,.8); }
+  .choice input:focus-visible + label { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .stepper { display: flex; align-items: center; gap: 0; width: max-content; border: 1px solid rgba(155,116,50,.45); border-radius: 2px; background: #fffdf8; }
+  .stepper button { appearance: none; border: 0; background: none; width: 48px; height: 46px; font-size: 22px; color: var(--maroon); cursor: pointer; }
+  .stepper button:disabled { opacity: .3; cursor: default; }
+  .stepper output { min-width: 44px; text-align: center; font-size: 20px; font-weight: 600; }
+  .hint { font-size: 15px; color: var(--muted); font-style: italic; margin: 6px 0 0; }
+  .if-yes[hidden] { display: none; }
+  .status { margin: 16px 0 0; text-align: center; font-size: 16px; min-height: 1.5em; color: var(--muted); }
+  .status.err { color: #a12a2a; }
+  .thanks { text-align: center; }
+  .thanks[hidden] { display: none; }
+  .thanks .big { font-family: "Pinyon Script", cursive; font-size: 54px; color: var(--maroon); margin: 0; line-height: 1.1; }
+  .thanks p { margin: 8px 0; }
+  .linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--gold-lo); text-decoration: underline; cursor: pointer; }
+  .preview-note { font-size: 14px; text-align: center; color: var(--muted); font-style: italic; margin: 0 0 14px; }
+  footer { text-align: center; padding: 10px 16px 48px; color: var(--muted); }
+  footer .sig { font-family: "Pinyon Script", cursive; font-size: 38px; color: var(--maroon); display: block; }
+  @media (prefers-reduced-motion: reduce) { .gold-text, .scroll-cue::after { animation: none; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="pattern" aria-hidden="true"><defs><pattern id="p" width="64" height="64" patternUnits="userSpaceOnUse"><g fill="none" stroke="#f1dca4" stroke-width="1"><path d="M32 6 C40 20 40 44 32 58 C24 44 24 20 32 6Z"/><path d="M6 32 C20 24 44 24 58 32 C44 40 20 40 6 32Z"/><circle cx="32" cy="32" r="3"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#p)"/></svg>
+  <svg class="arch" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f1dca4"/><stop offset=".5" stop-color="#c9a15a"/><stop offset="1" stop-color="#9b7432"/></linearGradient></defs>
+    <g fill="none" stroke="url(#g)">
+      <path stroke-width="1.6" d="M30 690 V250 C30 160 130 125 200 62 C270 125 370 160 370 250 V690"/>
+      <path stroke-width=".8" d="M42 690 V254 C42 172 138 140 200 80 C262 140 358 172 358 254 V690"/>
+      <path stroke-width="1.2" d="M190 66 C187 56 196 50 200 40 C204 50 213 56 210 66 Z"/>
+      <path stroke-width="1" d="M200 40 V29"/><circle cx="200" cy="26" r="3" stroke-width="1"/>
+    </g>
+  </svg>
+  <div class="hero-inner">
+    <p class="shubh gold-text">॥ शुभ विवाह ॥</p>
+    <h1 class="names gold-text"><span id="n1">Ritik</span><span class="amp">&amp;</span><span id="n2">Aditi</span></h1>
+    <p class="getting">are getting married</p>
+    <p class="hero-date" id="heroDate">03 · 03 · 2027</p>
+    <div class="countdown" id="countdown" aria-label="Countdown"></div>
+  </div>
+  <a class="scroll-cue" href="#rsvp">RSVP</a>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="dTitle">
+    <p class="eyebrow">Join us for the</p>
+    <h2 id="dTitle">Wedding Ceremony</h2>
+    <svg class="divider" viewBox="0 0 160 14" aria-hidden="true"><g fill="none" stroke="#c9a15a" stroke-width="1"><path d="M0 7 H62 M98 7 H160"/><path d="M80 1 L86 7 L80 13 L74 7Z"/><circle cx="68" cy="7" r="2"/><circle cx="92" cy="7" r="2"/></g></svg>
+
+    <div class="detail">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      <div><strong id="dDate"></strong><span id="dTime"></span></div>
+    </div>
+    <div class="detail">
+      <svg viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      <div><strong id="dVenue"></strong><span id="dAddr"></span></div>
+    </div>
+    <div class="detail" id="dDressRow" hidden>
+      <svg viewBox="0 0 24 24"><path d="M9 3l3 3 3-3 5 3-2 5-3-1v11H9V10l-3 1-2-5 5-3Z"/></svg>
+      <div><strong>Dress code</strong><span id="dDress"></span></div>
+    </div>
+
+    <div class="btn-row" id="calRow">
+      <a class="btn" id="gcal" target="_blank" rel="noopener">Google Calendar</a>
+      <a class="btn" id="ical" href="wedding.ics" download="Ritik-Aditi-Wedding.ics">Apple / Outlook</a>
+    </div>
+    <div class="btn-row single" id="mapRow" hidden>
+      <a class="btn" id="mapBtn" target="_blank" rel="noopener">Open in Maps</a>
+    </div>
+  </section>
+
+  <section class="card" id="rsvp" aria-labelledby="rTitle">
+    <p class="eyebrow">Kindly respond</p>
+    <h2 id="rTitle">RSVP</h2>
+    <svg class="divider" viewBox="0 0 160 14" aria-hidden="true"><g fill="none" stroke="#c9a15a" stroke-width="1"><path d="M0 7 H62 M98 7 H160"/><path d="M80 1 L86 7 L80 13 L74 7Z"/><circle cx="68" cy="7" r="2"/><circle cx="92" cy="7" r="2"/></g></svg>
+
+    <p class="preview-note" id="previewNote" hidden>Preview mode: responses are not being saved yet.</p>
+    <p class="greet" id="greet" hidden></p>
+
+    <form id="form" novalidate>
+      <div id="whoFields">
+        <label class="f" for="name">Your name</label>
+        <input type="text" id="name" name="name" autocomplete="name" maxlength="80" required>
+        <label class="f" for="phone">WhatsApp number <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel" maxlength="24" placeholder="+91 98765 43210">
+      </div>
+
+      <label class="f">Will you join us?</label>
+      <div class="choice" role="radiogroup">
+        <input type="radio" name="attending" id="yes" value="yes"><label for="yes">Joyfully accept<small>Can't wait!</small></label>
+        <input type="radio" name="attending" id="no" value="no"><label for="no">Regretfully decline<small>With love, from afar</small></label>
+      </div>
+
+      <div class="if-yes" id="ifYes" hidden>
+        <label class="f">Number of guests</label>
+        <div class="stepper">
+          <button type="button" id="minus" aria-label="Fewer guests">−</button>
+          <output id="count" aria-live="polite">1</output>
+          <button type="button" id="plus" aria-label="More guests">+</button>
+        </div>
+        <p class="hint" id="countHint"></p>
+
+        <label class="f" for="diet">Meal preference</label>
+        <select id="diet" name="diet">
+          <option value="Vegetarian">Vegetarian</option>
+          <option value="Non-vegetarian">Non-vegetarian</option>
+          <option value="Jain">Jain</option>
+          <option value="Vegan">Vegan</option>
+          <option value="Mixed (see note)">Mixed group (add a note)</option>
+        </select>
+      </div>
+
+      <label class="f" for="note">A note for the couple <span style="text-transform:none;letter-spacing:0">(optional)</span></label>
+      <textarea id="note" name="note" maxlength="500" placeholder="Blessings, allergies, anything we should know…"></textarea>
+
+      <div class="btn-row single"><button class="btn solid" type="submit" id="submit">Send RSVP</button></div>
+      <p class="status" id="status" role="status"></p>
+    </form>
+
+    <div class="thanks" id="thanks" hidden>
+      <p class="big" id="thanksBig">Thank you</p>
+      <p id="thanksMsg"></p>
+      <p><button class="linkish" id="edit" type="button">Change my response</button></p>
+    </div>
+  </section>
+
+  <footer>
+    <span class="sig">Ritik &amp; Aditi</span>
+    with love and gratitude
+  </footer>
+</main>
+
+<script>
+(function () {
+  var W = window.WEDDING, E = W.event;
+  var $ = function (id) { return document.getElementById(id); };
+
+  $("n1").textContent = W.couple.one.first;
+  $("n2").textContent = W.couple.two.first;
+
+  var start = new Date(E.date + "T" + E.start + ":00" + E.utcOffset);
+  var end = new Date(E.date + "T" + E.end + ":00" + E.utcOffset);
+
+  var dayFmt = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: E.timeZone });
+  var timeFmt = new Intl.DateTimeFormat("en-IN", { hour: "numeric", minute: "2-digit", timeZone: E.timeZone, timeZoneName: "short" });
+  $("dDate").textContent = dayFmt.format(start);
+  $("dTime").textContent = timeFmt.format(start) + " onwards";
+
+  var localZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  if (localZone && localZone !== E.timeZone) {
+    var mine = new Intl.DateTimeFormat(undefined, { weekday: "short", hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(start);
+    $("dTime").textContent += " (" + mine + " your time)";
+  }
+
+  $("dVenue").textContent = E.venue || "Venue details to follow";
+  $("dAddr").textContent = E.address || (E.venue ? "" : "We'll share the venue with you soon");
+  if (E.mapsUrl || E.address) {
+    $("mapRow").hidden = false;
+    $("mapBtn").href = E.mapsUrl || ("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((E.venue ? E.venue + ", " : "") + E.address));
+  }
+  if (W.dressCode) { $("dDressRow").hidden = false; $("dDress").textContent = W.dressCode; }
+
+  var title = W.couple.one.first + " & " + W.couple.two.first + " · " + E.title;
+  var loc = [E.venue, E.address].filter(Boolean).join(", ");
+  var z = function (d) { return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); };
+  $("gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE"
+    + "&text=" + encodeURIComponent(title)
+    + "&dates=" + z(start) + "/" + z(end)
+    + "&ctz=" + encodeURIComponent(E.timeZone)
+    + "&details=" + encodeURIComponent("The wedding of " + W.couple.one.full + " & " + W.couple.two.full + ". RSVP: " + location.origin + location.pathname)
+    + (loc ? "&location=" + encodeURIComponent(loc) : "");
+
+  function tick() {
+    var ms = start - Date.now();
+    var el = $("countdown");
+    if (ms <= 0) { el.innerHTML = ""; return; }
+    var d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
+    el.innerHTML = "";
+    [[d, "days"], [h, "hours"], [m, "mins"]].forEach(function (p) {
+      var box = document.createElement("div");
+      var b = document.createElement("b"); b.textContent = p[0];
+      var s = document.createElement("span"); s.textContent = p[1];
+      box.appendChild(b); box.appendChild(s); el.appendChild(box);
+    });
+  }
+  tick(); setInterval(tick, 30000);
+
+  // RSVP
+  var code = (new URLSearchParams(location.search).get("g") || "").trim().slice(0, 16);
+  var api = W.scriptUrl;
+  var maxParty = 6, count = 1, guest = null;
+  if (!api) $("previewNote").hidden = false;
+
+  function setCount(n) {
+    count = Math.max(1, Math.min(maxParty, n));
+    $("count").textContent = count;
+    $("minus").disabled = count <= 1;
+    $("plus").disabled = count >= maxParty;
+  }
+  $("minus").onclick = function () { setCount(count - 1); };
+  $("plus").onclick = function () { setCount(count + 1); };
+  setCount(1);
+
+  function onAttend() {
+    var yes = $("yes").checked;
+    $("ifYes").hidden = !yes;
+  }
+  $("yes").onchange = onAttend; $("no").onchange = onAttend;
+
+  function applyGuest(g) {
+    guest = g;
+    $("whoFields").hidden = true;
+    $("greet").hidden = false;
+    $("greet").textContent = "Dear " + g.name + ",";
+    maxParty = Math.max(1, Number(g.party) || 1);
+    $("countHint").textContent = maxParty > 1 ? "We've reserved " + maxParty + " seats for you." : "We've reserved a seat for you.";
+    setCount(Number(g.count) || maxParty);
+    if (g.rsvp === "yes" || g.rsvp === "no") {
+      $(g.rsvp).checked = true; onAttend();
+      if (g.diet) $("diet").value = g.diet;
+      if (g.note) $("note").value = g.note;
+      showThanks(g.rsvp === "yes", true);
+    }
+  }
+
+  if (code && api) {
+    $("status").textContent = "Finding your invitation…";
+    fetch(api + "?code=" + encodeURIComponent(code))
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        $("status").textContent = "";
+        if (j && j.ok && j.guest) applyGuest(j.guest);
+      })
+      .catch(function () { $("status").textContent = ""; });
+  }
+
+  function showThanks(yes, returning) {
+    $("form").hidden = true;
+    $("thanks").hidden = false;
+    $("thanksBig").textContent = yes ? "See you there!" : "You'll be missed";
+    $("thanksMsg").textContent = returning
+      ? (yes ? "We have you down for " + count + (count > 1 ? " guests" : " guest") + ". Thank you!" : "We've noted that you can't make it. Thank you for letting us know.")
+      : (yes ? "Your RSVP for " + count + (count > 1 ? " guests" : " guest") + " is in. Don't forget to add the date to your calendar." : "Thank you for letting us know. We'll be thinking of you.");
+  }
+  $("edit").onclick = function () { $("thanks").hidden = true; $("form").hidden = false; };
+
+  $("form").onsubmit = function (e) {
+    e.preventDefault();
+    var st = $("status"); st.className = "status";
+    var att = $("yes").checked ? "yes" : $("no").checked ? "no" : "";
+    var name = guest ? guest.name : $("name").value.trim();
+    if (!guest && !name) { st.className = "status err"; st.textContent = "Please tell us your name."; $("name").focus(); return; }
+    if (!att) { st.className = "status err"; st.textContent = "Please let us know if you can join."; return; }
+
+    var payload = {
+      code: guest ? code : "",
+      name: name,
+      phone: guest ? "" : $("phone").value.trim(),
+      rsvp: att,
+      count: att === "yes" ? count : 0,
+      diet: att === "yes" ? $("diet").value : "",
+      note: $("note").value.trim()
+    };
+
+    if (!api) { showThanks(att === "yes", false); return; }
+
+    $("submit").disabled = true; st.textContent = "Sending…";
+    fetch(api, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        $("submit").disabled = false;
+        if (!j || !j.ok) throw new Error((j && j.error) || "failed");
+        st.textContent = "";
+        if (!guest && j.code) {
+          code = j.code;
+          guest = { name: name, party: maxParty };
+          try { history.replaceState(null, "", "?g=" + encodeURIComponent(j.code)); } catch (_) {}
+        }
+        showThanks(att === "yes", false);
+      })
+      .catch(function () {
+        $("submit").disabled = false;
+        st.className = "status err";
+        st.textContent = "That didn't go through. Please check your connection and try again.";
+      });
+  };
+})();
+</script>
+</body>
+</html>
