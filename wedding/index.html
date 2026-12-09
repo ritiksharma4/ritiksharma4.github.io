@@ -61,6 +61,8 @@
 
   #progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, var(--leaf), var(--ochre), var(--clay)); z-index: 60; }
 
+  .deco { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 50; pointer-events: none; opacity: 0; visibility: hidden; }
+  @media (min-width: 760px) { .deco { display: block; } }
   /* music */
   .music {
     position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 70;
@@ -111,25 +113,19 @@
   .reveal-text h1 { margin: 0; font-size: clamp(66px, 18vw, 150px); line-height: 1.02; color: var(--wood); text-shadow: 0 0 30px rgba(255,244,222,.9), 0 0 60px rgba(255,244,222,.7); }
   .reveal-text h1 .amp { display: inline-block; font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 300; font-size: .5em; margin: 0 .14em; color: var(--ochre); transform: translateY(-.12em); }
   .reveal-text .sub { margin: 10px 0 18px; font-size: clamp(13px, 3.4vw, 17px); font-weight: 500; letter-spacing: .34em; color: var(--clay-dk); text-shadow: 0 0 18px rgba(255,244,222,1); }
-  .datecard {
-    display: inline-grid; justify-items: center; gap: 2px;
-    padding: 14px clamp(22px, 6vw, 40px) 16px;
-    background: rgba(251, 246, 236, .82);
-    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-    border: 1px solid rgba(169, 90, 55, .45); border-radius: 3px;
-    box-shadow: 0 0 0 5px rgba(251,246,236,.35), 0 18px 40px -22px rgba(67,48,31,.55);
-    color: var(--umber);
-  }
-  .datecard .dw { font-family: "Cinzel", serif; font-size: clamp(12px, 3.2vw, 15px); letter-spacing: .32em; color: var(--clay); text-transform: uppercase; }
-  .datecard .dd { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: clamp(30px, 8.4vw, 46px); line-height: 1.1; color: var(--wood); }
-  .datecard .dt { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: clamp(19px, 5vw, 25px); color: var(--umber); }
-  .datecard .dt b { font-style: normal; font-weight: 600; }
-  .datecard.two { grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0 clamp(14px, 4.4vw, 30px); padding: 14px clamp(16px, 5vw, 34px) 15px; }
-  .datecard .col { display: grid; justify-items: center; gap: 1px; }
-  .datecard .vr { width: 1px; align-self: stretch; background: rgba(169,90,55,.35); }
-  .datecard.two .dw { font-size: clamp(10.5px, 2.8vw, 13px); letter-spacing: .2em; }
-  .datecard.two .dd { font-size: clamp(27px, 7.4vw, 40px); }
-  .datecard.two .dt { font-size: clamp(16px, 4.2vw, 21px); }
+  .when { position: relative; display: inline-flex; align-items: stretch; justify-content: center; gap: clamp(16px, 6vw, 44px); padding: 6px 10px 0; }
+  .when::before { content: ""; position: absolute; left: -24%; right: -24%; top: -30%; bottom: -34%; background: radial-gradient(closest-side, rgba(255,246,228,.92), rgba(255,246,228,.6) 55%, rgba(255,246,228,0)); z-index: -1; pointer-events: none; }
+  .when .ev { display: grid; justify-items: center; align-content: start; min-width: 0; }
+  .when .lbl { font-family: "Cinzel", serif; font-size: clamp(11px, 2.9vw, 13px); letter-spacing: .26em; text-transform: uppercase; color: var(--clay); margin-bottom: 2px; }
+  .when .day { font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: clamp(64px, 17vw, 92px); line-height: .95; margin: 2px 0 0; }
+  .when .mon { font-family: "Cinzel", serif; font-size: clamp(12px, 3.3vw, 15px); letter-spacing: .3em; padding-left: .3em; color: var(--wood); border-top: 1px solid rgba(169,90,55,.45); border-bottom: 1px solid rgba(169,90,55,.45); padding: 5px 0 5px .3em; margin: 6px 0 6px; }
+  .when .tm { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: clamp(18px, 4.8vw, 22px); color: var(--umber); white-space: nowrap; }
+  .when .tm b { font-style: normal; font-weight: 600; }
+  .when .orn { display: grid; justify-items: center; align-content: center; gap: 6px; color: var(--ochre); }
+  .when .orn i { width: 1px; flex: 1; min-height: 34px; background: linear-gradient(rgba(192,138,44,0), rgba(192,138,44,.8), rgba(192,138,44,0)); }
+  .when .orn svg { width: 16px; height: 16px; }
+  .when.one .day { font-size: clamp(76px, 21vw, 110px); }
+  .both .reveal-text .sub { letter-spacing: .2em; font-size: clamp(12px, 3.2vw, 17px); }
   .scrollmore { display: block; margin-top: 16px; font-size: 11px; color: var(--wood); text-shadow: 0 0 12px rgba(255,244,222,1), 0 0 4px rgba(255,244,222,1); }
   .frame { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; pointer-events: none; will-change: transform, opacity; }
   .window {
@@ -179,7 +175,7 @@
   #petals { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
 
   /* sections */
-  section.s { position: relative; padding: 100px 18px; text-align: center; }
+  section.s { position: relative; padding: 110px 24px; text-align: center; }
   [data-sc] { will-change: transform, opacity; opacity: 0; }
   .wrap { max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
   .numeral { display: flex; align-items: center; justify-content: center; gap: 16px; font-family: "Cinzel", serif; font-size: 13px; color: var(--ochre); margin: 0 0 22px; letter-spacing: .2em; }
@@ -257,6 +253,12 @@
   .slide .sl-day { font-size: clamp(12px, 3.3vw, 14px); color: var(--clay); margin: 4px 0 0; }
   .slide .timeline { font-size: clamp(25px, 6.6vw, 32px); font-style: italic; font-weight: 400; margin: 2px 0 0; color: var(--umber); }
   .slide .sl-venue { display: inline-flex; align-items: center; gap: 8px; font-size: clamp(19px, 5vw, 23px); color: var(--wood); margin: 12px 0 0; padding: 6px 16px; border: 1px solid var(--hair); border-radius: 999px; background: rgba(251,247,239,.6); }
+  a.sl-venue { text-decoration: none; cursor: pointer; transition: background .3s, border-color .3s; }
+  a.sl-venue:hover { background: #fffaf0; border-color: var(--clay); }
+  a.sl-venue::after { content: "↗"; font-size: .8em; color: var(--clay); margin-left: 2px; }
+  .venue-link { display: block; text-decoration: none; color: inherit; }
+  .venue-link strong { text-decoration: underline; text-decoration-color: rgba(169,90,55,.4); text-underline-offset: 4px; }
+  .venue-link em { display: block; font-size: 15px; color: var(--clay); margin-top: 4px; }
   .slide .sl-venue svg { width: 16px; height: 16px; stroke: var(--clay); fill: none; stroke-width: 1.6; flex: none; }
   .dots { display: flex; justify-content: center; gap: 10px; margin: 18px 0 0; min-height: 2px; }
   .dots i { display: block; width: 34px; height: 2px; background: var(--hair); border-radius: 2px; overflow: hidden; position: relative; }
@@ -303,6 +305,7 @@
   .btn:hover { color: #fff8ec; }
   .btn:hover::before { transform: none; }
   .btn:focus-visible { outline: 2px solid var(--ochre); outline-offset: 3px; }
+  .card .btn { letter-spacing: .12em; padding: 13px 8px; }
   .btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.6; flex: none; }
   .btn.solid { background: var(--clay); color: #fff8ec; }
   .btn.solid::before { background: var(--clay-dk); }
@@ -346,6 +349,45 @@
   .card h3 { font-family: "Cormorant Garamond", serif; font-weight: 400; font-size: clamp(36px, 9vw, 50px); line-height: 1.1; margin: 0; color: var(--wood); }
   @media (min-width: 1000px) { .cards.two { grid-template-columns: 1fr 1fr; max-width: none; gap: 40px; } }
 
+  /* rsvp flow */
+  .flow { padding-top: 40px; overflow: hidden; }
+  .steps { display: flex; justify-content: center; gap: 8px; margin: 0 0 22px; }
+  .steps i { width: 26px; height: 3px; border-radius: 3px; background: rgba(160,110,50,.22); transition: background .5s, width .5s var(--ease); }
+  .steps i.on { background: var(--clay); width: 40px; }
+  .steps i.done { background: var(--ochre); }
+  .step { animation: stepIn .55s var(--ease) both; }
+  .step.back { animation-name: stepBack; }
+  @keyframes stepIn { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+  @keyframes stepBack { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+  .q { text-align: center; font-size: clamp(27px, 7vw, 33px); line-height: 1.2; color: var(--wood); margin: 0 0 22px; font-weight: 500; }
+  .choice.big { grid-template-columns: 1fr; gap: 12px; }
+  .choice.big label { padding: 20px 12px; font-size: 22px; }
+  .picks { display: grid; gap: 12px; }
+  .pick { position: relative; display: grid; grid-template-columns: 30px 1fr; gap: 14px; align-items: center; padding: 16px 18px; border: 1px solid rgba(160,110,50,.4); border-radius: 14px; background: #fffdf9; cursor: pointer; text-align: left; transition: all .35s var(--ease); }
+  .pick input { position: absolute; opacity: 0; pointer-events: none; }
+  .pick .box { width: 26px; height: 26px; border: 1.5px solid var(--clay); border-radius: 7px; display: grid; place-items: center; transition: background .3s; }
+  .pick .box::after { content: ""; width: 11px; height: 6px; border: 2px solid #fffaf0; border-top: 0; border-right: 0; transform: rotate(-45deg) scale(0); transition: transform .3s var(--ease); margin-top: -3px; }
+  .pick b { display: block; font-weight: 500; font-size: 22px; color: var(--wood); }
+  .pick small { color: var(--muted); font-size: 16px; font-style: italic; }
+  .pick:has(input:checked) { border-color: var(--olive); box-shadow: 0 12px 24px -16px rgba(67,48,31,.6); transform: translateY(-1px); }
+  .pick input:checked + .box { background: var(--olive); border-color: var(--olive); }
+  .pick input:checked + .box::after { transform: rotate(-45deg) scale(1); }
+  .pick input:focus-visible + .box { outline: 2px solid var(--ochre); outline-offset: 3px; }
+  .cntrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-top: 1px solid rgba(160,110,50,.16); }
+  .cntrow:first-child { border-top: 0; }
+  .cntrow b { font-weight: 500; font-size: 21px; color: var(--wood); display: block; line-height: 1.2; }
+  .cntrow small { color: var(--muted); font-style: italic; font-size: 15px; }
+  .stepper.lg button { width: 54px; height: 52px; font-size: 26px; }
+  .stepper.lg output { font-size: 26px; min-width: 44px; }
+  .inp { width: 100%; font: inherit; font-size: 19px; color: var(--umber); background: #fffdf9; border: 1px solid rgba(160,110,50,.35); border-radius: 10px; padding: 13px 14px; transition: border-color .3s, box-shadow .3s; }
+  .inp:focus { outline: none; border-color: var(--ochre); box-shadow: 0 0 0 3px rgba(192,138,44,.18); }
+  .inp.bad { border-color: #b0452a; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .nav { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; margin-top: 18px; }
+  .nav.solo { grid-template-columns: 1fr; }
+  .nav.solo #back { display: none; }
+  .thanks .big { animation: stepIn .7s var(--ease) both; }
+
   /* rsvp per event */
   .evq { padding: 20px 0 22px; border-top: 1px solid rgba(160,110,50,.18); }
   .evq:first-child { border-top: 0; padding-top: 0; }
@@ -383,6 +425,7 @@
 </head>
 <body>
 <div id="progress"></div>
+<svg class="deco" id="deco" aria-hidden="true"></svg>
 <button class="music" id="music" type="button" aria-label="Play music" aria-pressed="false">
   <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
   <span class="tip" id="musicTip">Tap for music</span>
@@ -399,14 +442,10 @@
 
     <div class="reveal-text">
       <div class="inner" id="names">
-        <p class="deva">॥ शुभ विवाह ॥</p>
+        <p class="deva" id="deva">॥ शुभ विवाह ॥</p>
         <h1 class="script"><span id="n1">Ritik</span><span class="amp">&amp;</span><span id="n2">Aditi</span></h1>
-        <p class="sub caps">are getting married</p>
-        <div class="datecard" id="datecard">
-          <span class="dw">Wednesday</span>
-          <span class="dd">3 March 2027</span>
-          <span class="dt">Ceremony at <b>2:30 PM</b></span>
-        </div>
+        <p class="sub caps" id="heroSub">are getting married</p>
+        <div class="when" id="datecard"></div>
         <span class="scrollmore caps">Scroll for details &amp; RSVP</span>
       </div>
     </div>
@@ -462,7 +501,7 @@
     <div class="wrap">
       <p class="numeral rv">II</p>
       <p class="eyebrow caps" data-sc="up">Under one sacred canopy</p>
-      <h2 class="mask"><span>Two families, <em>one celebration</em></span></h2>
+      <h2 class="mask"><span>Two families, <em id="famWord">one celebration</em></span></h2>
       <div class="mandap-wrap" id="mandapWrap">
         <svg class="mandap" id="mandap" viewBox="0 0 400 390" aria-hidden="true"></svg>
       </div>
@@ -504,12 +543,29 @@
       <h2 class="mask"><span>Will you <em>join us?</em></span></h2>
       <svg class="flourish rv" viewBox="0 0 260 36" aria-hidden="true"><path d="M0 18 C44 18 66 6 98 12 C114 15 122 18 130 18 C138 18 146 15 162 12 C194 6 216 18 260 18"/><path class="leafy" d="M66 10 C70 2 78 0 82 4 C78 8 72 10 66 10Z M194 10 C190 2 182 0 178 4 C182 8 188 10 194 10Z"/><circle cx="130" cy="18" r="4.5"/></svg>
 
-      <div class="card" data-sc="card">
+      <div class="card flow" data-sc="card" id="flowCard">
+        <div class="steps" id="stepDots" aria-hidden="true"></div>
         <p class="greet" id="greet" hidden></p>
-        <div class="thanks" id="needCode" hidden><p class="big" style="font-size:46px">Namaste!</p><p>Please open the personal RSVP link we sent you on WhatsApp so we can find your invitation.</p></div>
-        <form id="form" novalidate>
-          <div id="questions"></div>
-          <div id="ifYes" hidden>
+        <form id="form" novalidate autocomplete="on">
+          <input type="text" name="website" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+
+          <div class="step" data-step="attend">
+            <p class="q">Will you be joining us?</p>
+            <div class="choice big">
+              <input type="radio" name="attend" id="att-yes" value="yes"><label for="att-yes">Joyfully accept<small>We'll be there!</small></label>
+              <input type="radio" name="attend" id="att-no" value="no" class="no"><label for="att-no">Regretfully decline<small>With love, from afar</small></label>
+            </div>
+          </div>
+
+          <div class="step" data-step="which" hidden>
+            <p class="q">Which celebrations will you join?</p>
+            <div class="picks" id="picks"></div>
+          </div>
+
+          <div class="step" data-step="count" hidden>
+            <p class="q">How many of you are coming?</p>
+            <p class="hint-s" style="text-align:center;margin:-8px 0 14px">Including yourself</p>
+            <div id="counts"></div>
             <label class="f" for="diet">Meal preference</label>
             <select id="diet" name="diet">
               <option value="Vegetarian">Vegetarian</option>
@@ -519,10 +575,27 @@
               <option value="Mixed (see note)">Mixed group (add a note)</option>
             </select>
           </div>
-          <label class="f" for="note">A note for the couple <small>(optional)</small></label>
-          <textarea id="note" name="note" maxlength="500" placeholder="Blessings, allergies, anything we should know…"></textarea>
-          <div class="btn-row single"><button class="btn solid" type="submit" id="submit">Send RSVP</button></div>
+
+          <div class="step" data-step="details" hidden>
+            <p class="q">Your details</p>
+            <label class="f" for="fname">Full name</label>
+            <input class="inp" id="fname" name="name" type="text" autocomplete="name" maxlength="80" required>
+            <label class="f" for="phone">WhatsApp number <small>(optional)</small></label>
+            <input class="inp" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+91 98xxx xxxxx">
+            <label class="f" for="email">Email <small>(optional)</small></label>
+            <input class="inp" id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120">
+          </div>
+
+          <div class="step" data-step="note" hidden>
+            <p class="q">Blessings for the couple</p>
+            <textarea id="note" name="note" maxlength="500" placeholder="Your wishes, a memory, dietary needs… anything you'd like to share (optional)"></textarea>
+          </div>
+
           <p class="status" id="status" role="status"></p>
+          <div class="nav">
+            <button class="btn" type="button" id="back">Back</button>
+            <button class="btn solid" type="submit" id="next" disabled>Continue</button>
+          </div>
         </form>
         <div class="thanks" id="thanks" hidden>
           <p class="big" id="thanksBig">Thank you</p>
