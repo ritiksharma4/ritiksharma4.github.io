@@ -1091,7 +1091,6 @@
       name: $("fname").value.trim().slice(0, 80),
       phone: $("phone").value.trim().slice(0, 20),
       email: $("email").value.trim().slice(0, 120),
-      diet: c.length ? $("diet").value : "",
       note: $("note").value.trim().slice(0, 500),
       hp: $("hp").value, t: Date.now() - startedAt
     };
@@ -1102,15 +1101,41 @@
     return p;
   }
 
+  function rid() {
+    var b = new Uint8Array(12), s = "", c = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+    (window.crypto || window.msCrypto).getRandomValues(b);
+    for (var i = 0; i < b.length; i++) s += c[b[i] % c.length];
+    return s;
+  }
+
+  // One submission id per Send tap, reused across retries so the server never stores it twice.
+  function post(p, attempt) {
+    var ctl = "AbortController" in window ? new AbortController() : null;
+    var timer = ctl && setTimeout(function () { ctl.abort(); }, 45000);
+    return fetch(api, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(p), credentials: "omit", referrerPolicy: "no-referrer", signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        clearTimeout(timer);
+        if (j && j.ok) return j;
+        if (j && j.error && j.error !== "busy" && j.error !== "server") { var e = new Error(errors[j.error] || ""); e.final = true; throw e; }
+        throw new Error("retry");
+      }, function () { clearTimeout(timer); throw new Error("retry"); })
+      .catch(function (er) {
+        if (er.final || attempt >= 6) throw er.final ? er : new Error("");
+        if (attempt >= 1) st.textContent = "Lots of guests are replying right now — still sending…";
+        var wait = Math.min(12000, 1200 * Math.pow(1.8, attempt)) * (0.6 + Math.random() * 0.8);
+        return new Promise(function (res) { setTimeout(res, wait); }).then(function () { return post(p, attempt + 1); });
+      });
+  }
+
   function send() {
     var p = payload();
     if (!api) { showThanks(p, false); return; }
+    p.rid = rid();
     nextBtn.disabled = true; backBtn.disabled = true; st.className = "status"; st.textContent = "Sending…";
-    fetch(api, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(p), credentials: "omit", referrerPolicy: "no-referrer" })
-      .then(function (r) { return r.json(); })
-      .then(function (j) {
+    post(p, 0)
+      .then(function () {
         nextBtn.disabled = false; backBtn.disabled = false;
-        if (!j || !j.ok) throw new Error(errors[j && j.error] || "");
         st.textContent = "";
         store.set("rsvp:" + location.search, JSON.stringify({ name: p.name, events: active.map(function (e) { return [e.id, p[e.id].rsvp, p[e.id].count]; }) }));
         showThanks(p, false);
@@ -1152,7 +1177,6 @@
     if (g.name && !$("fname").value) $("fname").value = g.name;
     if (g.phone && !$("phone").value) $("phone").value = g.phone;
     if (g.email && !$("email").value) $("email").value = g.email;
-    if (g.diet) $("diet").value = g.diet;
     if (g.note) $("note").value = g.note;
     var ids = Array.isArray(g.events) && g.events.length ? g.events : ["wedding"];
     var prev = {}, any = false;
