@@ -86,7 +86,7 @@
     $("deva").textContent = two ? "॥ शुभ सगाई एवं शुभ विवाह ॥" : "॥ शुभ विवाह ॥";
     $("heroSub").textContent = two ? "are getting engaged & married" : "are getting married";
     $("famWord").textContent = two ? "two celebrations" : "one celebration";
-    document.title = W.couple.two.first + " & " + W.couple.one.first + "'s Wedding";
+    document.title = W.couple.two.first + " & " + W.couple.one.first + (two ? "'s Engagement & Wedding" : "'s Wedding");
     $("pinvite").textContent = "request the pleasure of your company at the " + (two ? "engagement and wedding" : "wedding") + " of their children";
 
     // dates scene
